@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Valeria Rodríguez ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       VARIABLES Y ESTILOS BASE
+       ========================================================================== */
+    :root {
+      --bg-dark: #140821;
+      --bg-mid: #240f3a;
+      --bg-light: #391759;
+      --gold: #ffd54f;
+      --pink: #f8bbd0;
+      --lavender: #ce93d8;
+      --text-main: #faf5fd;
+      --text-muted: #d9c8e8;
+      --card-bg: rgba(42, 18, 66, 0.72);
+      --card-border: rgba(255, 213, 79, 0.25);
+      --glass-shadow: 0 14px 36px rgba(7, 2, 15, 0.6);
+      --font-title: 'Dancing Script', cursive;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background: radial-gradient(circle at 50% 10%, var(--bg-light) 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       PANTALLA DE BIENVENIDA / SELLO DE APERTURA
+       ========================================================================== */
+    .welcome-curtain {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, #361456 0%, #160726 100%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .welcome-curtain.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-pulse {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe082, var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      box-shadow: 0 0 0 0 rgba(255, 213, 79, 0.5);
+      animation: pulseGlow 2s infinite;
+      cursor: pointer;
+      margin-bottom: 24px;
+      border: none;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(255, 213, 79, 0.55); transform: scale(1); }
+      70% { box-shadow: 0 0 0 22px rgba(255, 213, 79, 0); transform: scale(1.05); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 213, 79, 0); transform: scale(1); }
+    }
+
+    .welcome-curtain h2 {
+      font-family: var(--font-title);
+      font-size: clamp(2.4rem, 7vw, 3.4rem);
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .welcome-curtain p {
+      color: var(--pink);
+      max-width: 420px;
+      font-size: 0.96rem;
+      margin-bottom: 26px;
+    }
+
+    /* ==========================================================================
+       CANVAS DE ESTRELLAS FUGACES + EMOJIS FLOTANTES
+       ========================================================================== */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-emoji {
+      position: absolute;
+      bottom: -50px;
+      opacity: 0.14;
+      user-select: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      15% { opacity: 0.16; }
+      85% { opacity: 0.16; }
+      100% { transform: translateY(-115vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    .sparkle-trail {
+      position: fixed;
+      pointer-events: none;
+      font-size: 0.9rem;
+      z-index: 99;
+      animation: sparkleFade 0.8s ease-out forwards;
+    }
+
+    @keyframes sparkleFade {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.95; }
+      100% { transform: translate(-50%, -120%) scale(0.2); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y SCROLL REVEAL
+       ========================================================================== */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 85px;
+      display: flex;
+      flex-direction: column;
+      gap: 68px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: clamp(2.2rem, 5.5vw, 2.9rem);
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 16px rgba(255, 213, 79, 0.28);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    /* ==========================================================================
+       1. ENCABEZADO + REPRODUCTOR DE MELODÍA
+       ========================================================================== */
+    .hero {
+      text-align: center;
+      padding-top: 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(255, 213, 79, 0.12);
+      border: 1px solid rgba(255, 213, 79, 0.45);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      box-shadow: 0 0 20px rgba(255, 213, 79, 0.15);
+    }
+
+    .music-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(248, 187, 208, 0.14);
+      border: 1px solid rgba(248, 187, 208, 0.4);
+      color: var(--pink);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .music-pill:hover {
+      background: rgba(248, 187, 208, 0.25);
+      transform: scale(1.03);
+    }
+
+    .music-pill.playing {
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 16px rgba(255, 213, 79, 0.25);
+    }
+
+    .hero h1 {
+      font-family: var(--font-title);
+      font-size: clamp(3.1rem, 8.5vw, 4.6rem);
+      background: linear-gradient(135deg, #fff8e1 0%, var(--gold) 45%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: var(--pink);
+      font-weight: 300;
+    }
+
+    /* ==========================================================================
+       2 & 4. TARJETAS FLIP 3D CON BRILLO HOLOGRÁFICO
+       ========================================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 18px;
+    }
+
+    .cards-grid.grid-2x2 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 195px;
+      perspective: 1000px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .flip-card-front::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s ease;
+    }
+
+    .flip-card:hover .flip-card-front::before {
+      left: 160%;
+    }
+
+    .flip-card-front:hover {
+      border-color: var(--gold);
+    }
+
+    .flip-card-front .emoji {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .flip-card:hover .flip-card-front .emoji {
+      transform: scale(1.14) rotate(4deg);
+    }
+
+    .flip-card-front .label {
+      font-weight: 500;
+      color: var(--pink);
+      font-size: 1rem;
+    }
+
+    .flip-card-front .tap-hint {
+      font-size: 0.72rem;
+      color: var(--lavender);
+      opacity: 0.78;
+      margin-top: 8px;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, rgba(72, 30, 108, 0.94), rgba(36, 12, 58, 0.96));
+      border-color: rgba(255, 213, 79, 0.55);
+    }
+
+    .flip-card-back p {
+      font-size: 0.91rem;
+      color: var(--text-main);
+    }
+
+    .tag-pill {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .tag-verdad {
+      background: rgba(206, 147, 216, 0.2);
+      color: var(--lavender);
+      border: 1px solid var(--lavender);
+    }
+
+    .tag-reto {
+      background: rgba(255, 213, 79, 0.2);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    /* ==========================================================================
+       3. CAJA DE REGALO INTERACTIVA 3D
+       ========================================================================== */
+    .gift-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .gift-stage {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 26px auto 18px;
+      cursor: pointer;
+      perspective: 800px;
+      user-select: none;
+    }
+
+    .gift-box {
+      position: relative;
+      width: 120px;
+      height: 95px;
+      margin: 55px auto 0;
+      background: linear-gradient(135deg, #ab47bc, #7b1fa2);
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 213, 79, 0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .gift-stage:hover .gift-box {
+      transform: scale(1.05);
+    }
+
+    .gift-box::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 100%;
+      background: linear-gradient(to right, #ffca28, var(--gold), #ffca28);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: -24px;
+      left: -8px;
+      width: 136px;
+      height: 28px;
+      background: linear-gradient(135deg, #ba68c8, #8e24aa);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 213, 79, 0.5);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 3;
+    }
+
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 100%;
+      background: var(--gold);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.7rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    .gift-stage.open .gift-lid {
+      transform: rotateX(118deg) translateY(-10px);
+    }
+
+    .gift-glow {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.4);
+      font-size: 2.3rem;
+      opacity: 0;
+      transition: all 0.5s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gift-stage.open .gift-glow {
+      top: -45px;
+      transform: translateX(-50%) scale(1.2);
+      opacity: 1;
+    }
+
+    .gift-message-box {
+      min-height: 92px;
+      max-width: 540px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 213, 79, 0.4);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .gift-message-box p {
+      color: var(--pink);
+      font-size: 0.97rem;
+    }
+
+    /* ==========================================================================
+       TARJETA RASPA Y GANA INTERACTIVA (CANVAS)
+       ========================================================================== */
+    .scratch-container {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      height: 156px;
+      margin: 14px auto 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+
+    .scratch-prize {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #3b175c, #240d3b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1;
+    }
+
+    .scratch-prize strong {
+      color: var(--gold);
+      font-size: 1.02rem;
+      margin-bottom: 5px;
+    }
+
+    .scratch-prize span {
+      color: var(--pink);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
+
+    /* ==========================================================================
+       CONSTELACIÓN DE DESEOS Y COMPROMISOS
+       ========================================================================== */
+    .constellation-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .sky-map {
+      position: relative;
+      width: 100%;
+      height: 225px;
+      background: radial-gradient(circle at 50% 50%, rgba(49, 19, 77, 0.8), rgba(14, 5, 24, 0.95));
+      border-radius: 16px;
+      border: 1px solid rgba(255, 213, 79, 0.25);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .sky-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .star-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 213, 79, 0.16);
+      border: 1px solid rgba(255, 213, 79, 0.6);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
+
+    .star-node:hover,
+    .star-node.lit {
+      background: var(--gold);
+      color: #240d3b;
+      box-shadow: 0 0 18px var(--gold);
+      transform: translate(-50%, -50%) scale(1.18);
+    }
+
+    .wish-readout {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink);
+      font-size: 0.95rem;
+      padding: 0 12px;
+    }
+
+    /* ==========================================================================
+       5. TERMOSTATO DEL COQUETEO
+       ========================================================================== */
+    .thermostat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .thermostat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .thermo-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px 10px;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .thermo-btn span.t-emoji { font-size: 1.9rem; }
+    .thermo-btn span.t-label { font-size: 0.9rem; font-weight: 500; }
+
+    .thermo-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--lavender);
+    }
+
+    .thermo-btn.active {
+      background: linear-gradient(145deg, rgba(255, 213, 79, 0.22), rgba(248, 187, 208, 0.22));
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(255, 213, 79, 0.28);
+    }
+
+    .thermo-display {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .thermo-display p {
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .thermo-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--lavender);
+      margin-top: 14px;
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       6. MINIJUEGO "ATRAPA LOS REGALOS"
+       ========================================================================== */
+    .game-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(20, 8, 33, 0.72);
+      padding: 12px 20px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(206, 147, 216, 0.22);
+      font-weight: 500;
+    }
+
+    .hud-item span {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .game-arena {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      background: radial-gradient(circle at center, rgba(59, 24, 92, 0.65), rgba(16, 5, 28, 0.88));
+      border-radius: 16px;
+      border: 1px dashed rgba(248, 187, 208, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .game-target {
+      position: absolute;
+      font-size: 2.3rem;
+      cursor: pointer;
+      user-select: none;
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    }
+
+    .game-target:active { transform: scale(0.8); }
+
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .game-result-msg {
+      color: var(--pink);
+      font-size: 1rem;
+      margin-bottom: 16px;
+      max-width: 420px;
+    }
+
+    /* ==========================================================================
+       7. MEDALLA INTERACTIVA
+       ========================================================================== */
+    .medal-card {
+      background: linear-gradient(145deg, rgba(55, 22, 86, 0.88), rgba(30, 10, 48, 0.92));
+      border: 1px solid rgba(255, 213, 79, 0.48);
+      border-radius: 24px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(255, 213, 79, 0.08);
+    }
+
+    .medal-icon {
+      display: inline-block;
+      font-size: 4.5rem;
+      cursor: pointer;
+      user-select: none;
+      animation: swing 2.8s ease-in-out infinite;
+      transform-origin: top center;
+      filter: drop-shadow(0 6px 18px rgba(255, 213, 79, 0.45));
+    }
+
+    @keyframes swing {
+      0%, 100% { transform: rotate(-9deg); }
+      50% { transform: rotate(9deg); }
+    }
+
+    .medal-card h3 {
+      font-family: var(--font-title);
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin: 12px 0 8px;
+    }
+
+    .medal-card p {
+      color: var(--pink);
+      max-width: 480px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+    }
+
+    /* ==========================================================================
+       8. BARRA "NIVEL DE LO ESPECIAL QUE ERES"
+       ========================================================================== */
+    .meter-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      text-align: center;
+      box-shadow: var(--glass-shadow);
+    }
+
+    .meter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 500;
+      color: var(--pink);
+    }
+
+    .meter-percent {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 1.15rem;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 20px;
+      background: rgba(16, 5, 28, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      padding: 2px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--lavender), var(--pink), var(--gold));
+      box-shadow: 0 0 14px rgba(255, 213, 79, 0.55);
+      transition: width 0.1s linear;
+    }
+
+    .meter-caption {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: var(--gold);
+      min-height: 24px;
+    }
+
+    /* ==========================================================================
+       9. CARTA DENTRO DE SOBRE ANIMADO + PERGAMINO EMOTIVO
+       ========================================================================== */
+    .letter-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .envelope-wrapper {
+      width: 100%;
+      max-width: 340px;
+      height: 210px;
+      position: relative;
+      cursor: pointer;
+      margin: 16px auto;
+      transition: transform 0.3s ease, opacity 0.5s ease;
+    }
+
+    .envelope-wrapper:hover { transform: translateY(-5px); }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #f3d6e4, #e4b7ce);
+      border-radius: 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 24px;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 115px;
+      background: linear-gradient(180deg, #e8bfd4, #d89ebc);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.6s ease;
+      z-index: 2;
+    }
+
+    .envelope-wrapper.opening .envelope-flap { transform: rotateX(180deg); }
+
+    .wax-seal {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe082, #d4a017);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+      transition: opacity 0.3s ease;
+    }
+
+    .envelope-wrapper.opening .wax-seal { opacity: 0; }
+
+    .envelope-label { color: #4a1942; font-weight: 600; font-size: 0.95rem; z-index: 1; }
+    .envelope-sub { color: #6d2b62; font-size: 0.78rem; }
+
+    .parchment-letter {
+      display: none;
+      width: 100%;
+      max-width: 660px;
+      background: linear-gradient(180deg, #fdf6e7 0%, #f6e7cb 100%);
+      color: #3a2335;
+      border-radius: 18px;
+      padding: clamp(26px, 5vw, 46px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(212, 163, 89, 0.22);
+      border: 2px solid #e0be78;
+      position: relative;
+      animation: letterReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes letterReveal {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-date {
+      font-size: 0.8rem;
+      color: #8a5a75;
+      text-align: right;
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+
+    .parchment-letter p {
+      margin-bottom: 17px;
+      font-size: 0.98rem;
+      line-height: 1.82;
+    }
+
+    .parchment-letter p.salutation {
+      font-family: var(--font-title);
+      font-size: 2.15rem;
+      color: #6a1b5d;
+      margin-bottom: 14px;
+    }
+
+    .parchment-letter p.highlight-quote {
+      background: rgba(106, 27, 93, 0.06);
+      border-left: 3px solid #b57c2a;
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      color: #4b1d44;
+    }
+
+    .parchment-letter .signature {
+      font-family: var(--font-title);
+      font-size: 1.8rem;
+      color: #6a1b5d;
+      text-align: right;
+      margin-top: 24px;
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       10. BOTONES FINALES Y MODAL
+       ========================================================================== */
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffe082, var(--gold));
+      color: #260e3b;
+      box-shadow: 0 6px 20px rgba(255, 213, 79, 0.35);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink), var(--lavender));
+      color: #260e3b;
+      box-shadow: 0 6px 20px rgba(248, 187, 208, 0.3);
+    }
+
+    .final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      padding-top: 10px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 4, 22, 0.78);
+      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(7px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+    .modal-box {
+      background: linear-gradient(145deg, #32154d, #1f0b33);
+      border: 1px solid rgba(255, 213, 79, 0.5);
+      border-radius: 24px;
+      padding: 32px 26px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      transform: scale(0.85);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-overlay.active .modal-box { transform: scale(1); }
+    .modal-emoji { font-size: 3.2rem; margin-bottom: 10px; display: block; }
+    .modal-title { font-family: var(--font-title); font-size: 2rem; color: var(--gold); margin-bottom: 10px; }
+    .modal-text { color: var(--text-main); font-size: 0.98rem; margin-bottom: 22px; line-height: 1.6; }
+
+    .confetti-piece {
+      position: fixed;
+      font-size: 1.5rem;
+      pointer-events: none;
+      z-index: 150;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="welcome-curtain" id="welcomeCurtain">
+    <button class="welcome-pulse" id="enterBtn" aria-label="Abrir detalle">✨</button>
+    <h2>Un detalle para Valeria</h2>
+    <p>Hecho con calma, sin prisas y con todo lo que siento por ti guardado aquí dentro.</p>
+    <button class="btn btn-gold" id="enterTextBtn">Entrar a ver ✨</button>
+  </div>
+
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="floating-bg" id="floatingBg" aria-hidden="true"></div>
+
+  <main class="container">
+
+    <header class="hero reveal visible">
+      <div class="top-bar">
+        <span class="badge">✦ Edición especial ✦</span>
+        <button class="music-pill" id="musicToggle" title="Activar melodía suave">
+          🎵 <span id="musicLabel">Melodía suave</span>
+        </button>
+      </div>
+      <h1>Para Valeria Rodríguez</h1>
+      <p>
+        Hay personas que llegan sin avisar y cambian todo. Tú eres una de ellas.
+        Aquí tienes un detalle hecho con calma, con cariño y con las ganas reales de verte bien y feliz.
+      </p>
+    </header>
+
+    <section class="reveal" id="razones">
+      <h2 class="section-title">Razones por las que eres especial</h2>
+      <p class="section-subtitle">Toca cada tarjeta para descubrir lo que veo y admiro en ti ✨</p>
+      <div class="cards-grid" id="reasonsGrid"></div>
+    </section>
+
+    <section class="gift-section reveal" id="regalo">
+      <h2 class="section-title">Una cajita para ti</h2>
+      <p class="section-subtitle">Toca la caja para abrirla (y vuelve a tocarla para ver cada promesa y detalle)</p>
+
+      <div class="gift-stage" id="giftStage" role="button" tabindex="0" aria-label="Abrir caja de regalo">
+        <div class="gift-glow" id="giftGlow">✨</div>
+        <div class="gift-box">
+          <div class="gift-lid">
+            <span class="gift-bow">🎀</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gift-message-box">
+        <p id="giftText">La caja está cerrada... dale un toque para ver qué guarda dentro 🎁</p>
+      </div>
+    </section>
+
+    <section class="reveal" id="raspa-gana">
+      <div class="scratch-container">
+        <h2 class="section-title" style="font-size: 2.1rem;">Cupón para cuando quieras</h2>
+        <p class="section-subtitle" style="margin-bottom: 8px;">Pasa tu dedo o el cursor por el recuadro dorado para descubrirlo ✨</p>
+        <div class="scratch-wrapper">
+          <div class="scratch-prize">
+            <strong>🎟️ Vale por mi compañía sin presión</strong>
+            <span>Para escucharte, ayudarte en lo que necesites, salir por un café o simplemente hacerte reír un rato.</span>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="constelacion">
+      <div class="constellation-box">
+        <h2 class="section-title" style="font-size: 2.1rem;">Lo que quiero construir y cuidar contigo</h2>
+        <p class="section-subtitle" style="margin-bottom: 16px;">Toca cada estrella del cielo para encender cada promesa pensada para ti 🌌</p>
+        <div class="sky-map" id="skyMap">
+          <svg class="sky-lines" id="skyLines"></svg>
+        </div>
+        <div class="wish-readout" id="wishReadout">
+          Toca una estrella brillante arriba para leer qué guarda ✨
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="verdad-reto">
+      <h2 class="section-title">Verdad o reto</h2>
+      <p class="section-subtitle">Versión tranquila y sin trampas. Elige una tarjeta si te animas 😉</p>
+      <div class="cards-grid grid-2x2" id="truthDareGrid"></div>
+    </section>
+
+    <section class="reveal" id="termostato">
+      <h2 class="section-title">Termostato del coqueteo</h2>
+      <p class="section-subtitle">Elige la temperatura que prefieras hoy</p>
+
+      <div class="thermostat-grid" id="thermoButtons">
+        <button class="thermo-btn" data-level="0">
+          <span class="t-emoji">🧊</span>
+          <span class="t-label">Frío</span>
+        </button>
+        <button class="thermo-btn" data-level="1">
+          <span class="t-emoji">🌤️</span>
+          <span class="t-label">Tibio</span>
+        </button>
+        <button class="thermo-btn" data-level="2">
+          <span class="t-emoji">🔥</span>
+          <span class="t-label">Caliente</span>
+        </button>
+        <button class="thermo-btn" data-level="3">
+          <span class="t-emoji">🌋</span>
+          <span class="t-label">Fuego</span>
+        </button>
+      </div>
+
+      <div class="thermo-display">
+        <p id="thermoText">Toca cualquier nivel arriba para leer lo que dice el termostato 🌡️</p>
+      </div>
+
+      <p class="thermo-note">
+        Todo con respeto, nada incómodo. Solo un poquito de juego. Y si no quieres, aquí se queda. 😌
+      </p>
+    </section>
+
+    <section class="reveal" id="minijuego">
+      <h2 class="section-title">Atrapa los regalos</h2>
+      <p class="section-subtitle">Tienes 15 segundos para atrapar todos los detallitos que puedas</p>
+
+      <div class="game-wrapper">
+        <div class="game-hud">
+          <div class="hud-item">Puntos: <span id="gameScore">0</span></div>
+          <div class="hud-item">Tiempo: <span id="gameTime">15</span>s</div>
+        </div>
+
+        <div class="game-arena" id="gameArena">
+          <p class="game-result-msg" id="gameMessage">
+            ¿Lista para poner a prueba tus reflejos? Toca los emojis antes de que desaparezcan 🎁🍫⭐
+          </p>
+          <button class="btn btn-gold" id="startGameBtn">🎮 Jugar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="medalla">
+      <div class="medal-card">
+        <div class="medal-icon" id="medalBtn" role="button" tabindex="0" aria-label="Tocar medalla">🌟</div>
+        <h3>Medalla a la persona más especial</h3>
+        <p>
+          Otorgada con cariño. No hubo competencia, y no es broma. Toca la medalla, te la ganaste.
+        </p>
+      </div>
+    </section>
+
+    <section class="reveal" id="nivel-especial">
+      <div class="meter-box">
+        <div class="meter-header">
+          <span>Nivel de lo especial que eres</span>
+          <span class="meter-percent" id="meterPercent">0%</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <p class="meter-caption" id="meterCaption">Calculando...</p>
+      </div>
+    </section>
+
+    <section class="letter-section reveal" id="seccion-carta">
+      <h2 class="section-title">Lo que de verdad llevo en el corazón</h2>
+      <p class="section-subtitle">Cuando te sientas lista, toca el sobre para leerlo con calma</p>
+
+      <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Abrir carta">
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">💌</div>
+          <span class="envelope-label">Para: Valeria Rodríguez</span>
+          <span class="envelope-sub">Toca para abrir</span>
+        </div>
+      </div>
+
+      <article class="parchment-letter" id="parchmentLetter">
+        <div class="letter-date" id="letterTimestamp"></div>
+        <p class="salutation">Valeria,</p>
+        <p>
+          No sé cómo empieces a leer esto, pero de corazón te pido que no te enojes ni sientas
+          que vengo a presionarte. Lo digo muy en serio. Sé que ahora mismo quieres estar sola,
+          tener tu espacio y respirar tranquila, y yo respeto eso más de lo que te imaginas.
+        </p>
+        <p>
+          A veces pienso en todo lo que hemos vivido, en lo raro y bonito que es cómo la vida nos
+          cruzó, y en cuánto hemos aprendido incluso de los momentos difíciles. Yo no quiero ser
+          una carga en tu vida ni alguien que te frene; al contrario, quiero ser ese apoyo firme
+          que te acompañe, que te ayude a crecer, que celebre cada logro tuyo y que esté ahí
+          para sostenerte cuando el mundo se ponga pesado.
+        </p>
+        <p class="highlight-quote">
+          No vengo a pedirte nada con palabras bonitas, vengo con ganas reales de demostrarte con hechos
+          que podemos construir algo sano, bonito y distinto.
+        </p>
+        <p>
+          Quiero volver contigo, Valeria, pero hacerlo bien: sin prisas, sin exigencias, dándote
+          tu espacio mientras te demuestro día a día cuánto vales para mí. Te quiero, hermosa,
+          con todo lo que eres, con tus días buenos y con tus días difíciles. Y aquí voy a estar,
+          con paciencia y cariño sincero, esperando que algún día te nazca volver a caminar a mi lado.
+        </p>
+        <p>
+          Si necesitas tiempo, tómalo. Si hoy prefieres ir despacio, yo camino a tu ritmo.
+          Solo quería que supieras que en mí siempre vas a tener a alguien que te quiere bonito,
+          que cree en ti y que está dispuesto a demostrarlo.
+        </p>
+        <p class="signature">— El que te quiere bonito y siempre está para ti</p>
+      </article>
+    </section>
+
+    <section class="final-actions reveal">
+      <button class="btn btn-gold" id="surpriseBtn">🎲 Presiona para una sorpresa</button>
+      <button class="btn btn-pink" id="openLetterShortcut">💌 Abrir la carta</button>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <span class="modal-emoji" id="modalEmoji">✨</span>
+      <h3 class="modal-title" id="modalTitle">¡Sorpresa!</h3>
+      <p class="modal-text" id="modalText"></p>
+      <button class="btn btn-gold" id="closeModalBtn">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const REASONS_DATA = [
+      {
+        emoji: "😊",
+        label: "Tu sonrisa",
+        text: "Tiene ese efecto único de iluminar todo y hacerme sentir que cualquier esfuerzo vale la pena."
+      },
+      {
+        emoji: "🌱",
+        label: "Tu fuerza y tus ganas",
+        text: "Admiro cómo sales adelante y todo lo que puedes lograr; por eso quiero acompañarte y verte crecer siempre."
+      },
+      {
+        emoji: "😂",
+        label: "Tu risa",
+        text: "Es de mis sonidos favoritos en el mundo; escucharla me devuelve la calma y las ganas de hacerte reír más."
+      },
+      {
+        emoji: "🤍",
+        label: "Nuestra historia",
+        text: "Todo lo que hemos compartido me enseñó cuánto importas en mi vida y cuánto quiero cuidar lo nuestro."
+      },
+      {
+        emoji: "🌷",
+        label: "Tu esencia real",
+        text: "Con tus días buenos y tus días difíciles, eres auténtica y tienes un corazón que vale oro."
+      },
+      {
+        emoji: "💫",
+        label: "Todo lo que viene",
+        text: "Sé que lo mejor todavía no ha pasado, y me encantaría estar a tu lado para construirlo paso a paso."
+      }
+    ];
+
+    const GIFT_MESSAGES = [
+      { glow: "🤝", text: "Una promesa sincera: respetar tu espacio y tu ritmo, pero estar siempre cerca por si me necesitas." },
+      { glow: "🌱", text: "Un compromiso real de apoyarte en tus metas, ayudarte a crecer y celebrar cada paso que des." },
+      { glow: "🍫", text: "Vale por un chocolate y una charla tranquila donde solo importe escucharte y hacerte sentir bien." },
+      { glow: "💐", text: "Un detalle para recordarte que no quiero convencerte con palabras, sino demostrarte con hechos lo que siento." },
+      { glow: "💖", text: "Eres alguien que vale la pena cuidar todos los días, sin prisas y con el corazón en la mano." }
+    ];
+
+    const CONSTELLATION_WISHES = [
+      { x: 18, y: 65, icon: "✦", text: "Estrella #1: Respetar tu espacio hoy, mientras te demuestro con calma que puedes confiar en mí." },
+      { x: 35, y: 30, icon: "★", text: "Estrella #2: Acompañarte en tus proyectos y ayudarte a crecer en todo lo que te propongas." },
+      { x: 52, y: 72, icon: "✧", text: "Estrella #3: Ser tu lugar seguro donde puedas descansar, reír y ser tú misma sin presiones." },
+      { x: 70, y: 28, icon: "✦", text: "Estrella #4: Demostrarte con hechos diarios que lo nuestro puede ser bonito, sano y diferente." },
+      { x: 85, y: 60, icon: "🌟", text: "Estrella #5: Estar ahí cuando te nazca volver a intentarlo, con más ganas y madurez que nunca." }
+    ];
+
+    const TRUTH_DARE_DATA = [
+      {
+        type: "Verdad",
+        emoji: "💭",
+        label: "Pregunta tranquila",
+        text: "¿Qué es lo que más te gusta de ti misma? (Recuerda todo lo increíble que eres)."
+      },
+      {
+        type: "Reto",
+        emoji: "🎙️",
+        label: "Reto sonoro",
+        text: "Mándame un audio riéndote o contándome cómo va tu día. Me alegra la vida escucharte."
+      },
+      {
+        type: "Verdad",
+        emoji: "📸",
+        label: "Nuestro recuerdo",
+        text: "¿Cuál es ese momento juntos que siempre te saca una sonrisa cuando te acuerdas?"
+      },
+      {
+        type: "Reto",
+        emoji: "☕",
+        label: "Misión tranquila",
+        text: "Dime qué se te antoja comer o tomar hoy, y déjame consentirte sin pedir nada a cambio."
+      }
+    ];
+
+    const THERMO_MESSAGES = [
+      "🧊 Nivel Frío: Solo vengo a desearte paz, que descanses bonito y que sepas que cuentas conmigo para lo que sea.",
+      "🌤️ Nivel Tibio: No lo voy a negar, cada vez que hablamos me dejas el corazón contento y con ganas de verte bien.",
+      "🔥 Nivel Caliente: Cuando quieras salir a despejarte un rato, caminar o tomar algo sin presiones, yo feliz de acompañarte.",
+      "🌋 Nivel Fuego: Me encantas con todo y todo, y sigo aquí con las mismas ganas de volver a empezar bonito contigo."
+    ];
+
+    const SURPRISE_QUOTES = [
+      "No quiero presionarte, solo recordarte que aquí tienes a alguien que te quiere bonito y cree en ti.",
+      "Si algún día el mundo se pone pesado, recuerda que cuentas con mi mano para ayudarte a levantar todo.",
+      "Las mejores cosas se construyen sin prisa, y yo estoy dispuesto a demostrarte cada día lo que vales.",
+      "Quiero verte cumplir cada sueño, crecer sin límites y estar cerca para aplaudirte en primera fila.",
+      "Tu felicidad me importa de verdad, incluso en los días en que prefieres estar tranquila en tu espacio.",
+      "No se trata solo de volver, sino de hacerlo mejor, más bonitos y cuidándonos de verdad.",
+      "Dato curioso: cada línea de esta página fue pensada solo en ti y en lo mucho que te quiero."
+    ];
+
+    let sharedAudioCtx = null;
+    function playSoftChime(freq = 880) {
+      try {
+        if (!sharedAudioCtx) sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
+        const osc = sharedAudioCtx.createOscillator();
+        const gain = sharedAudioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, sharedAudioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, sharedAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.035, sharedAudioCtx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, sharedAudioCtx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(sharedAudioCtx.destination);
+        osc.start();
+        osc.stop(sharedAudioCtx.currentTime + 0.48);
+      } catch (e) {}
+    }
+
+    function initWelcomeCurtain() {
+      const curtain = document.getElementById("welcomeCurtain");
+      const openCurtain = () => {
+        playSoftChime(659.25);
+        curtain.classList.add("hidden");
+        launchConfetti();
+      };
+      document.getElementById("enterBtn").addEventListener("click", openCurtain);
+      document.getElementById("enterTextBtn").addEventListener("click", openCurtain);
+    }
+
+    function initStarfield() {
+      const canvas = document.getElementById("starfield");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const stars = Array.from({ length: 55 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.6 + Math.random() * 1.4,
+        alpha: Math.random(),
+        speed: 0.008 + Math.random() * 0.015
+      }));
+
+      let shootingStar = null;
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        stars.forEach(s => {
+          s.alpha += s.speed;
+          if (s.alpha > 1 || s.alpha < 0.1) s.speed *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 236, 179, ${Math.max(0.1, s.alpha)})`;
+          ctx.fill();
+        });
+
+        if (!shootingStar && Math.random() < 0.004) {
+          shootingStar = {
+            x: Math.random() * width * 0.8,
+            y: Math.random() * height * 0.35,
+            vx: 6 + Math.random() * 4,
+            vy: 3 + Math.random() * 2,
+            life: 1
+          };
+        }
+
+        if (shootingStar) {
+          ctx.beginPath();
+          ctx.moveTo(shootingStar.x, shootingStar.y);
+          ctx.lineTo(shootingStar.x - shootingStar.vx * 8, shootingStar.y - shootingStar.vy * 8);
+          ctx.strokeStyle = `rgba(255, 213, 79, ${shootingStar.life})`;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          shootingStar.x += shootingStar.vx;
+          shootingStar.y += shootingStar.vy;
+          shootingStar.life -= 0.02;
+          if (shootingStar.life <= 0) shootingStar = null;
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    function initSparkleTrail() {
+      let lastTime = 0;
+      const icons = ["✨", "✦", "🌸", "💫"];
+      const spawnSparkle = (x, y) => {
+        const now = Date.now();
+        if (now - lastTime < 85) return;
+        lastTime = now;
+
+        const el = document.createElement("span");
+        el.className = "sparkle-trail";
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 800);
+      };
+
+      window.addEventListener("mousemove", e => spawnSparkle(e.clientX, e.clientY));
+      window.addEventListener("touchmove", e => {
+        if (e.touches[0]) spawnSparkle(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+    }
+
+    function initMusicBox() {
+      const btn = document.getElementById("musicToggle");
+      const label = document.getElementById("musicLabel");
+      let isPlaying = false;
+      let noteTimer = null;
+      let step = 0;
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 493.88, 587.33, 783.99, 659.25];
+
+      function playNote(freq) {
+        if (!sharedAudioCtx) sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
+        const osc = sharedAudioCtx.createOscillator();
+        const gain = sharedAudioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, sharedAudioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, sharedAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.045, sharedAudioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, sharedAudioCtx.currentTime + 1.1);
+
+        osc.connect(gain);
+        gain.connect(sharedAudioCtx.destination);
+        osc.start();
+        osc.stop(sharedAudioCtx.currentTime + 1.15);
+      }
+
+      btn.addEventListener("click", () => {
+        if (!isPlaying) {
+          isPlaying = true;
+          btn.classList.add("playing");
+          label.textContent = "Sonando...";
+          playNote(notes[step % notes.length]);
+          step++;
+          noteTimer = setInterval(() => {
+            playNote(notes[step % notes.length]);
+            step++;
+          }, 650);
+        } else {
+          isPlaying = false;
+          clearInterval(noteTimer);
+          btn.classList.remove("playing");
+          label.textContent = "Melodía suave";
+        }
+      });
+    }
+
+    function initConstellation() {
+      const map = document.getElementById("skyMap");
+      const svg = document.getElementById("skyLines");
+      const readout = document.getElementById("wishReadout");
+
+      for (let i = 0; i < CONSTELLATION_WISHES.length - 1; i++) {
+        const a = CONSTELLATION_WISHES[i];
+        const b = CONSTELLATION_WISHES[i + 1];
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", `${a.x}%`);
+        line.setAttribute("y1", `${a.y}%`);
+        line.setAttribute("x2", `${b.x}%`);
+        line.setAttribute("y2", `${b.y}%`);
+        line.setAttribute("stroke", "rgba(255, 213, 79, 0.25)");
+        line.setAttribute("stroke-width", "1.5");
+        line.setAttribute("stroke-dasharray", "4 4");
+        svg.appendChild(line);
+      }
+
+      CONSTELLATION_WISHES.forEach((star, idx) => {
+        const node = document.createElement("button");
+        node.className = "star-node";
+        node.style.left = `${star.x}%`;
+        node.style.top = `${star.y}%`;
+        node.textContent = star.icon;
+        node.setAttribute("aria-label", `Estrella ${idx + 1}`);
+
+        node.addEventListener("click", () => {
+          playSoftChime(587.33 + idx * 90);
+          node.classList.add("lit");
+          readout.textContent = star.text;
+          const allLit = map.querySelectorAll(".star-node.lit").length === CONSTELLATION_WISHES.length;
+          if (allLit) {
+            readout.textContent = star.text + " ✨ (¡Encendiste todas mis promesas para ti!)";
+          }
+        });
+        map.appendChild(node);
+      });
+    }
+
+    function initScratchCard() {
+      const canvas = document.getElementById("scratchCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = 360;
+      canvas.height = 156;
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#ffe082");
+      grad.addColorStop(0.5, "#ffd54f");
+      grad.addColorStop(1, "#f8bbd0");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#3a1759";
+      ctx.font = "600 16px Poppins, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("✨ Raspa aquí para ver tu vale ✨", canvas.width / 2, canvas.height / 2 + 5);
+
+      let isDrawing = false;
+      let revealed = false;
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - r.left) / r.width) * canvas.width,
+          y: ((clientY - r.top) / r.height) * canvas.height
+        };
+      }
+
+      function scratch(e) {
+        if (!isDrawing || revealed) return;
+        e.preventDefault();
+        const { x, y } = getPos(e);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparent = 0;
+        for (let i = 3; i < pixels.length; i += 16) {
+          if (pixels[i] === 0) transparent++;
+        }
+        if (transparent / (pixels.length / 16) > 0.45) {
+          revealed = true;
+          playSoftChime(987.77);
+          canvas.style.opacity = "0";
+          setTimeout(() => (canvas.style.display = "none"), 600);
+          launchConfetti();
+        }
+      }
+
+      canvas.addEventListener("mousedown", () => (isDrawing = true));
+      window.addEventListener("mouseup", () => (isDrawing = false));
+      canvas.addEventListener("mousemove", scratch);
+
+      canvas.addEventListener("touchstart", () => (isDrawing = true), { passive: true });
+      window.addEventListener("touchend", () => (isDrawing = false));
+      canvas.addEventListener("touchmove", scratch, { passive: false });
+    }
+
+    function initFloatingEmojis() {
+      const container = document.getElementById("floatingBg");
+      const emojis = ["🎁", "🌸", "✨", "🍫", "🌷", "⭐", "🍬", "💫"];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement("span");
+        span.className = "floating-emoji";
+        span.textContent = emojis[i % emojis.length];
+        span.style.left = `${Math.random() * 96}%`;
+        span.style.fontSize = `${1.1 + Math.random() * 1.1}rem`;
+        span.style.animationDuration = `${14 + Math.random() * 16}s`;
+        span.style.animationDelay = `${-Math.random() * 20}s`;
+        container.appendChild(span);
+      }
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    }
+
+    function renderFlipCards() {
+      const reasonsGrid = document.getElementById("reasonsGrid");
+      REASONS_DATA.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "flip-card";
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="emoji">${item.emoji}</span>
+              <span class="label">${item.label}</span>
+              <span class="tap-hint">Toca para ver</span>
+            </div>
+            <div class="flip-card-back">
+              <p>${item.text}</p>
+            </div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          playSoftChime(783.99);
+          card.classList.toggle("flipped");
+        });
+        reasonsGrid.appendChild(card);
+      });
+
+      const tdGrid = document.getElementById("truthDareGrid");
+      TRUTH_DARE_DATA.forEach(item => {
+        const badgeClass = item.type === "Verdad" ? "tag-verdad" : "tag-reto";
+        const card = document.createElement("div");
+        card.className = "flip-card";
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="tag-pill ${badgeClass}">${item.type}</span>
+              <span class="emoji">${item.emoji}</span>
+              <span class="label">${item.label}</span>
+            </div>
+            <div class="flip-card-back">
+              <span class="tag-pill ${badgeClass}">${item.type}</span>
+              <p>${item.text}</p>
+            </div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          playSoftChime(698.46);
+          card.classList.toggle("flipped");
+        });
+        tdGrid.appendChild(card);
+      });
+    }
+
+    function initGiftBox() {
+      const stage = document.getElementById("giftStage");
+      const textEl = document.getElementById("giftText");
+      const glowEl = document.getElementById("giftGlow");
+      let index = -1;
+
+      const handleGiftClick = () => {
+        playSoftChime(880);
+        index = (index + 1) % GIFT_MESSAGES.length;
+        stage.classList.add("open");
+        glowEl.textContent = GIFT_MESSAGES[index].glow;
+        textEl.textContent = GIFT_MESSAGES[index].text;
+
+        glowEl.style.animation = "none";
+        void glowEl.offsetWidth;
+        glowEl.style.animation = "popIn 0.45s ease";
+      };
+
+      stage.addEventListener("click", handleGiftClick);
+      stage.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleGiftClick();
+        }
+      });
+    }
+
+    function initThermostat() {
+      const buttons = document.querySelectorAll(".thermo-btn");
+      const display = document.getElementById("thermoText");
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const lvl = Number(btn.dataset.level);
+          playSoftChime(523.25 + lvl * 130);
+          buttons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          display.textContent = THERMO_MESSAGES[lvl];
+        });
+      });
+    }
+
+    function initMiniGame() {
+      const arena = document.getElementById("gameArena");
+      const startBtn = document.getElementById("startGameBtn");
+      const scoreEl = document.getElementById("gameScore");
+      const timeEl = document.getElementById("gameTime");
+      const msgEl = document.getElementById("gameMessage");
+
+      let score = 0;
+      let timeLeft = 15;
+      let gameTimer = null;
+      let spawnTimer = null;
+      let isPlaying = false;
+      const items = ["🎁", "🍫", "⭐", "🍬", "🌸"];
+
+      function spawnItem() {
+        if (!isPlaying) return;
+        const target = document.createElement("span");
+        target.className = "game-target";
+        target.textContent = items[Math.floor(Math.random() * items.length)];
+
+        const maxX = Math.max(20, arena.clientWidth - 55);
+        const maxY = Math.max(20, arena.clientHeight - 55);
+        target.style.left = `${10 + Math.random() * (maxX - 10)}px`;
+        target.style.top = `${10 + Math.random() * (maxY - 10)}px`;
+
+        target.addEventListener("click", () => {
+          if (!isPlaying) return;
+          playSoftChime(987.77);
+          score++;
+          scoreEl.textContent = score;
+          target.remove();
+        });
+
+        arena.appendChild(target);
+        setTimeout(() => { if (target.parentNode) target.remove(); }, 1150);
+      }
+
+      function endGame() {
+        isPlaying = false;
+        clearInterval(gameTimer);
+        clearInterval(spawnTimer);
+        arena.querySelectorAll(".game-target").forEach(el => el.remove());
+
+        let feedback = "";
+        if (score >= 15) {
+          feedback = `¡${score} puntos! Reflejos nivel experta 🏆. Te ganaste todos los regalos y una sonrisa extra.`;
+          launchConfetti();
+        } else if (score >= 8) {
+          feedback = `¡${score} puntos! Muy bien jugado ✨. Se nota que tienes buen ojo para los detalles.`;
+        } else {
+          feedback = `¡${score} puntos! Nada mal para calentar 😊. Igual todos los regalos siguen siendo tuyos.`;
+        }
+
+        msgEl.textContent = feedback;
+        msgEl.style.display = "block";
+        startBtn.textContent = "🔄 Jugar de nuevo";
+        startBtn.style.display = "inline-flex";
+      }
+
+      startBtn.addEventListener("click", () => {
+        score = 0;
+        timeLeft = 15;
+        isPlaying = true;
+        scoreEl.textContent = score;
+        timeEl.textContent = timeLeft;
+        msgEl.style.display = "none";
+        startBtn.style.display = "none";
+
+        spawnItem();
+        spawnTimer = setInterval(spawnItem, 580);
+        gameTimer = setInterval(() => {
+          timeLeft--;
+          timeEl.textContent = timeLeft;
+          if (timeLeft <= 0) endGame();
+        }, 1000);
+      });
+    }
+
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalEmoji = document.getElementById("modalEmoji");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function openModal(emoji, title, text) {
+      modalEmoji.textContent = emoji;
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      modalOverlay.classList.add("active");
+    }
+
+    function closeModal() { modalOverlay.classList.remove("active"); }
+    closeModalBtn.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", e => { if (e.target === modalOverlay) closeModal(); });
+
+    function launchConfetti() {
+      const emojis = ["✨", "🌟", "🌸", "💖", "🎁", "🎉", "💫"];
+      for (let i = 0; i < 34; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.textContent = emojis[i % emojis.length];
+        piece.style.left = `${window.innerWidth / 2}px`;
+        piece.style.top = `${window.innerHeight / 2}px`;
+        document.body.appendChild(piece);
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = 120 + Math.random() * 260;
+        const destX = Math.cos(angle) * velocity;
+        const destY = Math.sin(angle) * velocity + 140;
+        const rot = (Math.random() - 0.5) * 720;
+
+        const anim = piece.animate(
+          [
+            { transform: "translate(-50%, -50%) scale(0.4) rotate(0deg)", opacity: 1 },
+            { transform: `translate(calc(-50% + ${destX}px), calc(-50% + ${destY}px)) scale(1.1) rotate(${rot}deg)`, opacity: 0 }
+          ],
+          { duration: 1200 + Math.random() * 600, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+        );
+        anim.onfinish = () => piece.remove();
+      }
+    }
+
+    function initMedal() {
+      const medalBtn = document.getElementById("medalBtn");
+      const triggerMedal = () => {
+        playSoftChime(1046.5);
+        launchConfetti();
+        openModal(
+          "🏆",
+          "¡Felicidades, Valeria!",
+          "Oficialmente condecorada como la persona más especial. Gracias por existir y por ser exactamente como eres."
+        );
+      };
+      medalBtn.addEventListener("click", triggerMedal);
+      medalBtn.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); triggerMedal(); }
+      });
+    }
+
+    function initSpecialMeter() {
+      const fill = document.getElementById("meterFill");
+      const percent = document.getElementById("meterPercent");
+      const caption = document.getElementById("meterCaption");
+      const section = document.getElementById("nivel-especial");
+      let animated = false;
+
+      const observer = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting && !animated) {
+          animated = true;
+          let current = 0;
+          const interval = setInterval(() => {
+            current++;
+            fill.style.width = `${current}%`;
+            percent.textContent = `${current}%`;
+            if (current >= 100) {
+              clearInterval(interval);
+              caption.textContent = "Nivel máximo alcanzado. Y aun así se queda corto para lo especial que eres.";
+            }
+          }, 28);
+          observer.disconnect();
+        }
+      }, { threshold: 0.4 });
+      observer.observe(section);
+    }
+
+    function initLetterAndActions() {
+      const envelope = document.getElementById("envelopeWrapper");
+      const letter = document.getElementById("parchmentLetter");
+      const timestampEl = document.getElementById("letterTimestamp");
+      const surpriseBtn = document.getElementById("surpriseBtn");
+      const openLetterShortcut = document.getElementById("openLetterShortcut");
+      let isOpened = false;
+
+      function revealLetter() {
+        if (isOpened) return;
+        isOpened = true;
+        playSoftChime(659.25);
+
+        const now = new Date();
+        const formatted = now.toLocaleDateString("es-ES", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+        timestampEl.textContent = `Abierta el ${formatted}`;
+
+        envelope.classList.add("opening");
+        setTimeout(() => {
+          envelope.style.opacity = "0";
+          setTimeout(() => {
+            envelope.style.display = "none";
+            letter.style.display = "block";
+          }, 350);
+        }, 450);
+      }
+
+      envelope.addEventListener("click", revealLetter);
+      envelope.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); revealLetter(); }
+      });
+
+      surpriseBtn.addEventListener("click", () => {
+        playSoftChime(880);
+        launchConfetti();
+        const randomQuote = SURPRISE_QUOTES[Math.floor(Math.random() * SURPRISE_QUOTES.length)];
+        openModal("🎲", "Un mensaje para ti", randomQuote);
+      });
+
+      openLetterShortcut.addEventListener("click", () => {
+        document.getElementById("seccion-carta").scrollIntoView({ behavior: "smooth" });
+        setTimeout(revealLetter, 550);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initWelcomeCurtain();
+      initStarfield();
+      initSparkleTrail();
+      initMusicBox();
+      initFloatingEmojis();
+      initScrollReveal();
+      renderFlipCards();
+      initGiftBox();
+      initScratchCard();
+      initConstellation();
+      initThermostat();
+      initMiniGame();
+      initMedal();
+      initSpecialMeter();
+      initLetterAndActions();
+    });
+  </script>
+</body>
+</html>
